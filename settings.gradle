@@ -7,4 +7,5 @@ pluginManagement {
 
 rootProject.name = "spring-ws-observability"
 
+include "demo-client"
 include "demo-server"
