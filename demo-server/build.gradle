@@ -1,0 +1,42 @@
+plugins {
+    id "java"
+    id "org.springframework.boot" version "4.2.0-SNAPSHOT"
+    id "io.spring.dependency-management" version "1.1.7"
+    id "io.spring.javaformat" version "0.0.48"
+    id "com.github.bjornvester.xjc" version "1.9.0"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://repo.spring.io/snapshot" }
+}
+
+ext["spring-ws.version"] = "5.1.0-SNAPSHOT"
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
+    implementation("org.springframework.boot:spring-boot-starter-webservices")
+
+    runtimeOnly("wsdl4j:wsdl4j")
+
+    testImplementation("org.springframework.boot:spring-boot-starter-webservices-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+xjc {
+    xsdDir.set(layout.projectDirectory.dir("src/main/resources/META-INF/schemas"))
+}
+
+tasks.named("test") {
+    useJUnitPlatform()
+}
+
+tasks.named("checkFormatMain").configure {
+    exclude "io/spring/guides"
+}
